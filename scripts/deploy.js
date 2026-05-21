@@ -1,26 +1,21 @@
 const hre = require("hardhat");
 
 async function main() {
-  const [deployer] = await hre.ethers.getSigners();
+  const MockERC20 = await hre.ethers.getContractFactory("MockERC20");
 
-  const MockToken = await hre.ethers.getContractFactory("MockToken");
-
-  const tokenA = await MockToken.deploy(
-    "TokenA",
-    "TKA",
-    hre.ethers.utils.parseEther("1000000")
-  );
+  const tokenA = await MockERC20.deploy("Token A", "TKA");
   await tokenA.deployed();
 
-  const tokenB = await MockToken.deploy(
-    "TokenB",
-    "TKB",
-    hre.ethers.utils.parseEther("1000000")
-  );
+  const tokenB = await MockERC20.deploy("Token B", "TKB");
   await tokenB.deployed();
 
   const DEX = await hre.ethers.getContractFactory("DEX");
-  const dex = await DEX.deploy(tokenA.address, tokenB.address);
+
+  const dex = await DEX.deploy(
+    tokenA.address,
+    tokenB.address
+  );
+
   await dex.deployed();
 
   console.log("TokenA:", tokenA.address);
